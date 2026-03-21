@@ -1,5 +1,4 @@
 
-
 class Empleado{
     constructor(nombre,cargo,salario){
         this.nombre = nombre;
@@ -21,7 +20,7 @@ class Empleado{
     }
 
     info(){
-       return this.nombre + this.cargo + this.salario + this.activo
+       return this.nombre + this.cargo + this.salario + " " + this.activo
     }
 
 }
@@ -30,13 +29,13 @@ class Empleado{
 // 1.2 clase extendida: lider
 
 class Lider extends Empleado{
-    constructor(nombre, salario, equipo){
+    constructor(nombre,salario, equipo){
         super(nombre,"Lider de equipo",salario);
         this.equipo = equipo;
     }
 
     presentarEquipo(){
-        return "Mi equipo esta conformado por: " + this.equipo.join(", ");
+        return "el equipo esta conformado por: " + this.equipo.join(", ");
 
     }
 
@@ -45,31 +44,34 @@ class Lider extends Empleado{
     }
     
     info(){
-        return "Equipo: tiene " + this.equipo.length + " personas"
+        return " tiene " + this.equipo.length + " personas"
     }
 }
 
-console.log(lider_1)
 
 
-lider_1.agregarMiembro("marcos")
-console.log(lider_1.presentarEquipo());
-console.log("Salario de lider "+ lider_1.calcularSalarioAnual());
 
-console.log(lider_1.info())
+// Lideres
+let lider_1 = new Lider("Marisol",(12000),["Pedro", "Esperanza", "Daniel"])
+let lider_2 = new Lider("Martin",(12000),["Sofia","Miguel","Liam"])
 
-// 1.3
-let lider_1 = new Lider("mari",parseFloat(12.000),["luca", "mateo","daniela"])
-let lider_2 = new Lider("mari",parseFloat(12.000),["Marta", "mateo","daniela"])
-let empleado_1 = new Empleado("Fernando","gerente", parseFloat(15.000))
-let empleado_2 = new Empleado("Luselly", "desarrolladora", parseFloat(10.000))
-let empleado_3 = new Empleado("Valeria","desarrolladora web", parseFloat(12.000))
-let empleado_4 = new Empleado("Zully", "desarrollador HTML", parseFloat(20.000))
+//Empleados regulares
+let empleado_1 = new Empleado("Fernando ","Gerente ",( 15000))
+let empleado_2 = new Empleado("Angie", "Desarrolladora",(10000))
+let empleado_3 = new Empleado("Valeria","Desarrolladora web", (12000))
+let empleado_4 = new Empleado("Zully", "Desarrollador HTML", (20000))
+
+// Calculo del costo total mensual de nomina sumando el salario de todos.
 let empleados = [empleado_1,empleado_2,empleado_3,empleado_4,lider_1,lider_2]
+const totalSalario = empleados.reduce((acomulador, elemento)=>{return acomulador + elemento.salario}, 0)
 
+// Costo anual tota
+console.log("Costo anual es de: " + totalSalario);
 
+// Empleado desativado 
+empleado_1.activo = false;
+console.log("Empleado: " + empleado_1.info() + " " + empleado_1.desactivar());
 
-console.log(empleado_1);
-console.log(empleado_2);
-console.log(empleado_3);
-console.log(empleado_4);
+// Presenta al equipo
+console.log("La lider: " + lider_1.nombre + " " + lider_1.info() + " "+ lider_1.presentarEquipo());
+
